@@ -69,12 +69,22 @@
     const vp = document.getElementById('vp'); if (vp) vp.scrollTop = 0; W.scrollTo(0, 0);
   }
 
+  // Player posters per sport (images supplied by Marko, 16 Dec). Broncos/Bulldogs keep their own match image.
+  const poster = c => { const x = `${c.cat || ''} ${c.t || ''}`;
+    if (/Broncos|Bulldogs/i.test(x)) return c.img;
+    if (/Origin|NRL|Rugby League/i.test(x)) return 'vp_nrl';
+    if (/AFL|Aussie/i.test(x)) return 'vp_afl';
+    if (/NBA|Basketball/i.test(x)) return 'vp_nba';
+    if (/Cricket|Test|BBL|T20|ODI/i.test(x)) return 'vp_cricket';
+    if (/Rugby|Wallabies|Super Rugby/i.test(x)) return 'vp_rugby';
+    if (/Football|Premier|EPL|LaLiga|Bundesliga|Champions|UCL|Serie A|A-League|Soccer|City|United|Arsenal|Liverpool|Chelsea|Madrid/i.test(x)) return 'vp_football';
+    return c.img; };
   // ---------- player (fixture-16:9-video + fixture-backdrop + fs-dsk-footer) ----------
   const secs = d => { const p = String(d).split(':').map(Number); return p.reduce((a, b) => a * 60 + b, 0) || 495; };
   const fmt = (s, long) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h || long ? String(h).padStart(2, '0') + ':' : '') + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); };
   function player(c) {
     const tot = secs(c.dur), long = tot >= 3600, at = Math.round(tot * 0.14);
-    return `<div class="vpx" data-vp data-tot="${tot}" data-t="${at}" style="background-image:url('img/${c.img}.jpg')" role="region" aria-label="Video player: ${esc(c.t)}">
+    return `<div class="vpx" data-vp data-tot="${tot}" data-t="${at}" style="background-image:url('img/${poster(c)}.jpg')" role="region" aria-label="Video player: ${esc(c.t)}">
       <div class="vpbk"></div>
       <div class="vpf">
         <div class="vptop"><button class="vpk" data-vpa="moments"><span class="trim">Key moments</span>${I.chevXs}</button></div>
@@ -166,7 +176,7 @@
         <div class="wtb" data-wtb>${comments()}</div>
       </div>
       ${panel()}
-      <button class="mdo" data-vpa="expand" aria-label="Show Matchday panel" title="Matchday">${I.panel('l')}<span class="trim">Matchday</span></button>
+      <button class="mdo" data-vpa="expand" aria-label="Show Matchday panel" title="Show Matchday panel"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M19 9l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     ${footer()}`;
   };

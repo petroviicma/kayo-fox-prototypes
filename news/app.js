@@ -34,12 +34,11 @@ function allSportsMenu() {
 }
 function header(active, overlay, label) {
   const l = (id, t) => `<button class="lnk${active === id ? ' on' : ''}" ${id ? `data-go="${id}"` : 'data-soon="1"'}>${t}</button>`;
-  const nl = label || NEWS_SECTION[active] || 'News';
-  return `<header class="hdr${overlay ? ' overlay' : ''}">
+    return `<header class="hdr${overlay ? ' overlay' : ''}">
     <div class="l"><button class="logo" data-go="home" aria-label="Kayo home">${ICON.kayo}</button>
       <nav>${l('home', 'Home')}<div class="asw"><button class="lnk" aria-haspopup="true">All sports${ICON.chevDownXs}</button>${allSportsMenu()}</div>${l('', 'Live TV')}${l('', 'Schedule')}
-        <span class="nw"><button class="lnk${NEWS_SECTION[active] ? ' on' : ''}" ${NEWS_SECTION[active] && active !== 'news' ? 'aria-haspopup="true"' : 'data-go="news"'}>${nl}${ICON.chevDownXs}</button>
-          <div class="dd">${[['news', 'News'], ['scores', 'Score Centre'], ['video', 'Video']].map(([id, t]) => `<button data-go="${id}"${t === NEWS_SECTION[active] ? ' class="on"' : ''}><span class="trim">${t}</span></button>`).join('')}</div></span></nav></div>
+        ${(() => { const h = (location.hash || '#home').slice(1).split('/')[0], sc = active === 'scores' || /^(scores|match-centre)/.test(h), nw = !sc && !!NEWS_SECTION[active];
+          return `<button class="lnk${nw ? ' on' : ''}" data-go="news">News</button><button class="lnk${sc ? ' on' : ''}" data-go="scores">Scores</button>`; })()}</nav></div>
     <div class="r"><button class="ib" aria-label="Search" data-soon="1">${ICON.search}</button>
       <div class="follow"><div class="st"><span class="av"><img src="img/hdr_f1.png" alt=""></span><span class="av"><img src="img/hdr_f2.png" alt=""></span><span class="av"><img src="img/hdr_f3.png" alt=""></span><span class="av">+4</span></div>${ICON.chevDownXs}</div>
       <img class="me" src="img/hdr_avatar.png" alt="Profile"></div></header>`;

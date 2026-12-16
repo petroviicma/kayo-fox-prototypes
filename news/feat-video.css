@@ -165,8 +165,9 @@
 .mdlad .lr.hl .dk { color: #f9fafa; }
 .mdlad .lr span.dk ~ span.dk { color: #c5c7ca; }
 
+/* collapsed: side collapse tab per Fixture Screen 2.0 (pwVBEEJXNNsqYYCm9zcyhV 15558:97305), 40 x 738 at the right edge */
 /* collapsed (Figma 23584:258284): no side panel, content column 949 wide, centred */
-.mdo { position: absolute; top: 8px; right: 64px; height: 40px; padding: 0 16px 0 8px; border-radius: 100px; background: #1b2326; border: 1px solid #242d33; display: none; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #f9fafa; transition: background-color .15s ease; }
+.mdo { position: absolute; top: 0; right: 0; width: 40px; height: 738px; padding: 0; border: 0; border-radius: 16px 0 0 16px; background: #1b2326; display: none; align-items: center; justify-content: center; color: #f9fafa; cursor: pointer; transition: background-color .15s ease; }
 .wp { position: relative; }
 .wp.mdc .mdp { display: none; }
 .wp.mdc .mdo { display: flex; }
@@ -180,3 +181,4 @@
 #stage .t10i, #stage .mwb:has(.pbig), #stage .mwi:has(.vpl), #stage .vc:has(.vpl), #stage .tile:has(.vpl), #stage .scv, #stage .rails .rail .tile { cursor: pointer; }
 #stage .vc:has(.vpl) .img, #stage .mwi:has(.vpl) .img, #stage .wrg .vc .img { transition: filter .2s ease; }
 #stage .vc:has(.vpl):hover .img, #stage .mwi:has(.vpl):hover .img { filter: brightness(1.12); }
+.wp .mdo:hover { background: #242d33; }
