@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kayo News">
+<meta name="theme-color" content="#080e12">
+<title>KAYO News prototype</title>
+<meta name="claude:search" content="Clickable prototype of the KAYO News sports product for desktop and mobile. Switch between Desktop and Mobile, pick a screen, and click through Home, News, Score Centre, Video, Match Centre and Article journeys. Dark sports-streaming interface with score tickers, match tiles and news grids.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="desk.css">
+<div class="app">
+  <div class="bar" role="toolbar" aria-label="Prototype controls">
+    <span class="brand"><span class="bk" id="brandMark"></span><span>News prototype</span></span>
+    <span class="sep"></span>
+    <button class="pset" id="psetBtn" aria-expanded="false" aria-controls="pside" title="Prototype options"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" stroke="currentColor" stroke-width="2"/></svg><span>Options</span></button>
+    <label class="fld"><span>Screen</span><select id="screen"></select></label>
+    <div class="seg2 pmode" id="mode" role="group" aria-label="Platform"><button data-mode="d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4" width="19" height="12.5" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 20.5h8M12 16.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Desktop</span></button><button data-mode="m"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Mobile</span></button></div>
+    <span class="meta" id="zoom"></span>
+  </div>
+  <aside class="pside" id="pside" aria-label="Prototype options" aria-hidden="true">
+    <div class="ph"><b>Options</b><button class="px" id="psideX" aria-label="Close options"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="pg"><div class="pl">User</div>
+      <label class="pf mo" id="userWrap"><span>Account</span><select id="user"><option value="1">Subscribed</option><option value="0">Not subscribed</option></select></label>
+      <button class="ps" id="spoil" aria-pressed="true" title="Toggle scores and results across the prototype"><span><b>Show results</b><small>Scores and results in tiles and ticker</small></span><i class="sw"></i></button>
+    </div>
+    <div class="pg"><div class="pl">A/B tests</div>
+      <label class="pf" id="dayWrap"><span>Home layout</span><select id="day"><option value="game">Game day (Thu to Sun)</option><option value="grid">Mon to Wed: News grid</option><option value="rail">Mon to Wed: News rail</option></select></label>
+    </div>
+    <div class="pg"><div class="pl">Frame</div>
+      <label class="pf do" id="resWrap"><span>Resolution</span><select id="res"></select></label>
+      <button class="ps" id="fit" aria-pressed="true" title="Scale the frame down when the window is smaller"><span><b>Fit to window</b><small>Scale the frame to the browser size</small></span><i class="sw"></i></button>
+    </div>
+  </aside>
+  <div class="mwrap" id="mwrap"><div class="phone" id="phone"><div class="mapp" id="mapp"></div></div></div>
+  <div class="farea" id="farea"><div class="pwin" id="pwin"><div class="sfb" id="sfb">
+      <div class="sl"><span class="tls" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+        <span class="sfn"><button id="sfBack" aria-label="Back" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="sfFwd" aria-label="Forward" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
+      <div class="sfu"><span class="sfa" id="sfUrl">kayosports.com.au</span>
+        <button class="rl" id="sfRel" aria-label="Reload"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="sr"></div>
+    </div><div class="viewport" id="vp"><div class="stage" id="stage"></div></div></div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script src="screens-home.js"></script>
+<script src="screens-news.js"></script>
+<script src="screens-scores.js"></script>
+<script src="screens-match.js"></script>
+<script src="screens-sport.js"></script>
+<script src="screens-article.js"></script>
+<script src="screens-filters.js"></script>
+<script src="screens-multisport.js"></script>
+<script src="mobile.js"></script>
+<script src="desk.js"></script>
