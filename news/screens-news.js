@@ -13,7 +13,7 @@ function pillNav() {
   else if (!NAV.comp && !NAV.f) row = `<button class="pill on x" data-pill="clear">${ICON.close}<span>${NAV.sport}</span></button>${NAV_DIV}${sportComps(NAV.sport).map(c => b(c, 'comp')).join('')}${FILTERS.map(f => b(f, 'f')).join('')}`;
   else {
     const crumb = NAV.comp || NAV.sport;
-    row = navSq() + (NAV.f ? b(crumb, 'unf', '', ' grey') : b(crumb, NAV.comp ? 'uncomp' : 'unf', '', ' on')) + NAV_DIV + FILTERS.map(f => f === NAV.f ? b(f, 'unf', '', ' on') : b(f, 'f')).join('');
+    row = navSq() + (NAV.f ? b(crumb, 'unf', '', ' grey') : b(crumb, NAV.comp ? 'uncomp' : 'unf', '', ' on')) + NAV_DIV + FILTERS.map(f => f === NAV.f ? b(f, 'f', '', ' on') : b(f, 'f')).join('');
   }
   return `<div class="col pills" data-scope><div class="pl" data-track>${row}</div>
     <div class="fade-l"><button class="cb" aria-label="Back" data-scroll="-1" disabled>${ICON.pillChev}</button></div><div class="fade-r"><button class="cb" aria-label="More" data-scroll="1">${ICON.pillChev}</button></div></div>`;
