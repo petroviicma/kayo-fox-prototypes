@@ -747,3 +747,5 @@ img { display: block; max-width: 100%; }
 .pmode button { display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 7px; transition: background-color .2s, color .2s; }
 .pmode button:hover:not([aria-pressed="true"]) { color: #f9fafa; background: #f9fafa0f; }
 .pmode svg { flex: none; }
+/* 16 Dec: solid sticky header, no see-through blur, and cover the 1px sub-pixel gap above it when scaled */
+.hdr:not(.overlay), .hdr.overlay.solid { background: #080e12; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -2px 0 0 #080e12; }

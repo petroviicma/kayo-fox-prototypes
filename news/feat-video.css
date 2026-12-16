@@ -182,3 +182,4 @@
 #stage .vc:has(.vpl) .img, #stage .mwi:has(.vpl) .img, #stage .wrg .vc .img { transition: filter .2s ease; }
 #stage .vc:has(.vpl):hover .img, #stage .mwi:has(.vpl):hover .img { filter: brightness(1.12); }
 .wp .mdo:hover { background: #242d33; }
+.vpx[data-ko] { background: #1b2326; }

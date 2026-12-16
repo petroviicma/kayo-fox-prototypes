@@ -60,6 +60,7 @@
     if (!t || t === 'Title') { const r = el.closest('.rail, .vrow, section'); t = r ? txt(r, 'h2') : ''; }
     const img = bgUrl(imgEl);
     const dur = txt(el, '.vdu') || txt(el, '.du') || txt(el, '.lbl.dur');
+    const spEl = el.closest('[data-sp]'); if (spEl) { const d = txt(el, '.t2'); return { t: t || NRL_DEFAULT.t, cat: spEl.dataset.sp || d, sp: spEl.dataset.sp || 'none', img: '', dur: /\d/.test(dur) ? dur.replace('.', ':') : '08:15' }; }
     return { t: t || NRL_DEFAULT.t, cat: cat || (isNRL({ t, cat }) ? 'NRL' : ''), img: img || NRL_DEFAULT.img, dur: /\d/.test(dur) ? dur.replace('.', ':') : '08:15' };
   }
   const getCtx = () => { if (W.CUR_VID) return W.CUR_VID; try { const s = JSON.parse(sessionStorage.getItem('kn_vid') || 'null'); if (s) return s; } catch (e) {} return NRL_DEFAULT; };
@@ -70,7 +71,9 @@
   }
 
   // Player posters per sport (images supplied by Marko, 16 Dec). Broncos/Bulldogs keep their own match image.
-  const poster = c => { const x = `${c.cat || ''} ${c.t || ''}`;
+  const SPV = { NRL: 'vp_nrl', AFL: 'vp_afl', NBA: 'vp_nba', Football: 'vp_football', Rugby: 'vp_rugby', Cricket: 'vp_cricket' };
+  // Home tiles carry data-sp: use the matching supplied image, otherwise the dark grey placeholder (no image)
+  const poster = c => { if (c.sp) return SPV[c.sp] || ''; const x = `${c.cat || ''} ${c.t || ''}`;
     if (/Broncos|Bulldogs/i.test(x)) return c.img;
     if (/Origin|NRL|Rugby League/i.test(x)) return 'vp_nrl';
     if (/AFL|Aussie/i.test(x)) return 'vp_afl';
@@ -84,7 +87,7 @@
   const fmt = (s, long) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h || long ? String(h).padStart(2, '0') + ':' : '') + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); };
   function player(c) {
     const tot = secs(c.dur), long = tot >= 3600, at = Math.round(tot * 0.14);
-    return `<div class="vpx" data-vp data-tot="${tot}" data-t="${at}" style="background-image:url('img/${poster(c)}.jpg')" role="region" aria-label="Video player: ${esc(c.t)}">
+    return `<div class="vpx" data-vp data-tot="${tot}" data-t="${at}" ${poster(c) ? `style="background-image:url('img/${poster(c)}.jpg')"` : 'data-ko'} role="region" aria-label="Video player: ${esc(c.t)}">
       <div class="vpbk"></div>
       <div class="vpf">
         <div class="vptop"><button class="vpk" data-vpa="moments"><span class="trim">Key moments</span>${I.chevXs}</button></div>

@@ -117,13 +117,18 @@ const MOB = (function () {
   const PSEP = '<svg class="psep" width="16" height="28" viewBox="0 0 16 28" fill="none" aria-hidden="true"><path d="M7.3335 4H8.66683V24H7.3335V4Z" fill="#4D5457"/></svg>';
   function pills(ctx) {
     if (ctx && ctx.flow === 'x') return pillsX(ctx);
+    if (ctx && ctx.sp && !ctx.se && !ctx.tm) {
+      const short = Object.keys(PILL_SP).find(k => PILL_SP[k] === ctx.sp) || ctx.sp, comps = (SERIES[ctx.sp] || []).map(x => x[0]).filter(n => !/^All /.test(n));
+      return `<div class="mpills pnav"><button class="mpill mpx tap" data-a="clear" data-sp="${short}" data-flow="news" aria-pressed="true" aria-label="${short}, selected. Tap to clear">${I.close}<span>${short}</span></button>${PSEP}<span class="pfl">${comps.map(c => `<button class="mpill mpf tap" data-a="pickse" data-sp="${ctx.sp}" data-se="${c}">${c}</button>`).join('')}${PFILTERS.map(f => `<button class="mpill mpf tap" data-a="pf" data-v="${f}">${f}</button>`).join('')}</span></div>`;
+    }
     if (!ctx || !ctx.sp || (!ctx.se && !ctx.tm)) {
       const cur = ctx && ctx.sp;
       return `<div class="mpills cat">${NEWS_PILLS.map(p => { const sp = PILL_SP[p] || p, on = sp === cur;
         return `<button class="mpill mcat tap${on ? ' on' : ''}" data-a="${on ? 'clear' : 'pick'}" data-sp="${p}" data-flow="news"${on ? ` aria-pressed="true" aria-label="${p}, selected. Tap to clear"` : ''}>${si(sp)}${p}</button>`; }).join('')}</div>`;
     }
-    const lab = ctx.tm || ctx.se, up = ctx.tm ? 'team' : 'comp';
-    return `<div class="mpills pnav"><button class="mpill mpx tap" data-a="pclear" data-up="${up}" data-sp="${ctx.sp}" data-se="${ctx.se || ''}" aria-label="Clear ${lab}">${I.close}<span>${lab}</span></button>${PSEP}<span class="pfl">${PFILTERS.map(f => `<button class="mpill mpf tap" data-a="pf" data-v="${f}">${f}</button>`).join('')}</span></div>`;
+    const lab = ctx.tm || ctx.se, up = ctx.tm ? 'team' : 'comp', short = Object.keys(PILL_SP).find(k => PILL_SP[k] === ctx.sp) || ctx.sp;
+    // Same as desktop: sport square (back to sport) + selected crumb in Kayo green, separator, filters
+    return `<div class="mpills pnav"><button class="mpsq tap" data-a="pick" data-sp="${short}" aria-label="Back to ${short}">${si(ctx.sp)}</button><button class="mpill mpx tap" data-a="pclear" data-up="${up}" data-sp="${ctx.sp}" data-se="${ctx.se || ''}" aria-label="Clear ${lab}">${I.close}<span>${lab}</span></button>${PSEP}<span class="pfl">${PFILTERS.map(f => `<button class="mpill mpf tap" data-a="pf" data-v="${f}">${f}</button>`).join('')}</span></div>`;
   }
   // Explore pattern (flow x, from Search) keeps its own segmented dropdown pills
   function pillsX(ctx) {

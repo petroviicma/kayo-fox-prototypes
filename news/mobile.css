@@ -832,3 +832,7 @@
 .mview.lt .mcrumb button.tmc { color: #080e12 !important; }
 .mapp .pseg { font-size: 14px; font-weight: 700; line-height: 1; }
 .mtop.tmbar { padding-bottom: 8px; }
+/* 16 Dec: pills match desktop, selected in Kayo green */
+.mpill.mcat.on, .mpills.pnav .mpill.mpx { background: #40f87f; color: #080e12; }
+.mpills.pnav .mpsq { flex: none; width: 36px; height: 36px; border-radius: 6px; background: #4d5457; display: grid; place-items: center; margin-right: 6px; }
+.mpills.pnav .mpsq i.si { width: 20px; height: 20px; flex: none; background: #f9fafa; -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
