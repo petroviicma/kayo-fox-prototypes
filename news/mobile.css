@@ -458,6 +458,17 @@
 .mpills.cat { gap: 6px; padding: 8px 16px; }
 .mpill.mcat { height: 36px; min-height: 36px; box-sizing: border-box; padding: 8px 16px; gap: 8px; background: #1b2326; color: #f9fafa; font-size: 16px; font-weight: 700; line-height: 1; }
 .mpill.mcat i.si { width: 20px; height: 20px; background: #f9fafa; }
+/* Sport Category Tag Label, state Selected: Figma 22556:604075 */
+.mpill.mcat.on { background: #f9fafa; color: #080e12; }
+.mpill.mcat.on i.si { background: #080e12; }
+/* Pill navigation (competition / team level): Figma 22346:446258 */
+.mpills.pnav { gap: 2px; padding: 8px 16px; align-items: center; }
+.mpills.pnav .mpill { height: 36px; min-height: 36px; box-sizing: border-box; padding: 8px 16px; gap: 8px; background: #1b2326; color: #f9fafa; font-size: 16px; font-weight: 700; line-height: 1; }
+.mpills.pnav .mpill.mpx { padding: 8px 16px 8px 12px; background: #f9fafa; color: #080e12; }
+.mpills.pnav .mpill.mpx svg { width: 20px; height: 20px; flex: none; }
+.mpills.pnav .mpill.mpx svg path { fill: #080e12; }
+.mpills.pnav .psep { flex: none; display: block; }
+.mpills.pnav .pfl { flex: none; display: flex; gap: 6px; }
 
 /* Stories player: Figma 19062:2527 (With CTA) */
 .mstories { position: absolute; left: 0; right: 0; top: 54px; bottom: 0; z-index: 45; background: #080e12; opacity: 0; transform: scale(.96); pointer-events: none; transition: opacity .28s, transform .32s cubic-bezier(.2,.8,.2,1); }

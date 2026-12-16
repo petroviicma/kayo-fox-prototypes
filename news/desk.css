@@ -83,3 +83,8 @@ html.nores #stage:not([data-r="#match-centre"]) .tick .tn.mut { color: inherit; 
 .sfb .sfa { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sfb .sfu .rl { display: none; }
 .sfb .sr { display: flex; justify-content: flex-end; gap: 6px; }
+/* Active tabs: Kayo green, as on mobile (Marko, 16 Dec; Figma 18001:1706) */
+.dmode #stage .pill.on { background: var(--brand); color: var(--text-dark); }
+.dmode #stage .pill.on:hover { background: #6cfa9c; }
+.dmode #stage .pill.on svg path { fill: var(--text-dark); }
+.dmode #stage .mtab.on { color: var(--brand); }

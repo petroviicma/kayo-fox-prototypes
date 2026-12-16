@@ -42,7 +42,7 @@ const TICKS = [
   { g: 'Football', cards: [{ st: 'Today', tm: '20:00', a: ['MUTD', '-', 'tk1_a'], b: ['CRY', '-', 'tk1_b'], pre: 1 }] },
   { g: '', cards: [{ live: 1, tm: '‘26', a: ['ARS', '1', 'tk2_a'], b: ['BHA', '0', 'tk2_b'] }] },
   { g: '', cards: [{ st: 'Qualifiers', tm: '20:00', a: ['FRA', '-', 'tk3_a'], b: ['GER', '-', 'tk3_b'], pre: 1 }, { st: '5 jun', won: 'ARS WON', a: ['ARS', '2', 'tk4_a', 1], b: ['WHA', '0', 'tk4_b', 0, 1] }] },
-  { g: 'Cricket', cards: [{ live: 1, tm: 'Q3', a: ['ENG', '1', 'tk5_a'], b: ['AUS', '0', 'tk5_b'] }, { st: 'Today', tm: '20:00', a: ['TEN', '-', 'tk6_a'], b: ['WAS', '-', 'tk6_b'], pre: 1 }, { st: '08 jul', won: 'SF WON', a: ['SF', '187/5', 'tk7_a', 1], b: ['SEA', '121/9', 'tk7_b', 0, 1] }] }
+  { g: 'Cricket', cards: [{ live: 1, tm: 'Day 2', a: ['ENG', '312', 'tk5_a'], b: ['AUS', '198/4', 'tk5_b'] }, { st: 'Today', tm: '19:15', a: ['SIX', '-', 'tm_syd'], b: ['STA', '-', 'tm_mst'], pre: 1 }, { st: '08 Jan', won: 'STR WON', a: ['STR', '187/5', 'tm_ade', 1], b: ['HUR', '121/9', 'tm_hob', 0, 1] }] }
 ];
 function tickCard(c) {
   const row = ([n, s, lg, bold, lose]) => `<div class="tr"><span class="tn${lose ? ' mut' : ''}">${lg ? `<img src="img/${lg}.png" alt="">` : '<i class="nolg"></i>'}<span class="trim">${n}</span></span><span class="sv trim${c.pre || lose ? ' mut' : ''}"${bold ? ' style="font-weight:700"' : ''}>${s}</span></div>`;
@@ -113,11 +113,11 @@ SCREENS.news = () => { Object.assign(NAV, { sport: null, comp: null, f: null });
     <div class="lgcard" data-go="article" style="width:362px;flex:none"><div class="img" ${bg('nm_top_lg')}></div><div class="tx"><div class="top6"><h3 class="hl">Inside fiery NRL meeting as clubs turn on Storm over Lomax plot: Crawls</h3><p class="dsc">Melbourne Storm have come under heavy fire from rival clubs over their pursuit of Zac Lomax.</p></div>
       <div class="meta" style="height:18px"><b class="cat trim" style="color:var(--text)">NRL</b><span class="trim">1m ago</span></div></div></div>
     <div class="mcards" style="width:315px;flex:none">
-      ${mCard({ img: 'nm_top_m1', cat: 'NBA', t: '‘Actions speak louder’: Angry All-Star breaks silence on bombshell', meta: '<span class="meta trim">1m ago</span>' })}
-      ${mCard({ img: 'nm_top_m2', cat: 'AFL', t: '12-club bidding war; contender set to be raided — 61 off-contract', meta: '<span class="meta trim">3 hours ago</span>' })}
-      ${mCard({ img: 'nm_top_m3', cat: 'NRL', t: 'Jürgen Klopp announces decision to step down', meta: '<span class="livetag"><i></i><span class="trim">Live blog</span></span>' })}
+      ${mCard({ img: 'mi_sq1', cat: 'NBA', t: '‘Actions speak louder’: Angry All-Star breaks silence on bombshell', meta: '<span class="meta trim">1m ago</span>' })}
+      ${mCard({ img: 'nm_c1_m1', cat: 'AFL', t: '12-club bidding war; contender set to be raided: 61 off-contract', meta: '<span class="meta trim">3 hours ago</span>' })}
+      ${mCard({ img: 'nm_top_m1', cat: 'Premier League', t: 'Jürgen Klopp announces decision to step down', meta: '<span class="livetag"><i></i><span class="trim">Live blog</span></span>' })}
     </div>
-    <div class="latest"><h3>Latest News</h3><ul>${['Teen wildcard stuns top seed to book a dream spot in first Grand Slam quarter-final', 'Late goal seals derby win as home fans erupt', 'Aussie surfer rides giant wave to claim breakthrough title', '‘We never gave up’: Captain hails stunning comeback after a dramatic extra-time finish', 'Injury blow forces star out on eve of season opener', 'From local club to world stage: Rising sprint star earns first call-up for national squad', 'Cricket fans brace for thriller as rivals name final squads'].map(t => t.startsWith('Late goal') ? `<li data-go="article" data-art="derby">${t}</li>` : `<li data-go="article">${t}</li>`).join('')}</ul></div>
+    <div class="latest"><h3>Latest News</h3><ul>${['Teen wildcard stuns top seed to book a dream spot in first Grand Slam quarter-final', 'Late goal seals derby win as home fans erupt', 'Young Aussie star makes history at Under-19 World Cup', 'Late winner sends Real Madrid top of the league phase', 'Nuggets injury blow: Jokic faces six-week wait', 'One-point thriller: Giants stun Hawks to leave finals hopes on edge', 'Cricket fans brace for thriller as rivals name final squads'].map(t => t.startsWith('Late goal') ? `<li data-go="article" data-art="derby">${t}</li>` : `<li data-go="article">${t}</li>`).join('')}</ul></div>
   </div>
   <div class="col rule" style="margin-top:24px;margin-bottom:20px"></div>
   <div class="col" style="padding:20px 0;display:flex;flex-direction:column;gap:24px">
@@ -133,11 +133,11 @@ SCREENS.news = () => { Object.assign(NAV, { sport: null, comp: null, f: null });
   </div>
   <div class="col" style="padding:20px 0;display:flex;gap:24px">
     <div class="lgcard" data-go="article" style="flex:1;min-width:0"><div class="img" style="flex:none;height:204.548px;border-radius:7.029px;background-image:url('img/nm_b_lg.jpg')"></div><div class="tx"><div class="top6"><h3 class="hl">Tyson Fury as top favorite. DAZN and Queensberry Promotions confirm landmark exclusive global agreement</h3><p class="dsc">The sports streamer and the Frank Warren-led promotion will team from next year on some of the biggest fights in boxing.</p></div>
-      <div class="meta" style="height:18px"><b class="cat trim" style="color:var(--text)">MMA</b><span class="trim">1m ago</span></div></div></div>
+      <div class="meta" style="height:18px"><b class="cat trim" style="color:var(--text)">Boxing</b><span class="trim">1m ago</span></div></div></div>
     <div class="mcards" style="flex:1;min-width:0;gap:24px">
-      ${mCard({ img: 'nm_b_m1', cat: 'NBA', t: '‘Actions speak louder’: Angry All-Star breaks silence on bombshell', meta: '<span class="meta trim">1m ago</span>' })}
-      ${mCard({ img: 'nm_b_m2', cat: 'AFL', t: '12-club bidding war; contender set to be raided — 61 off-contract', meta: '<span class="meta trim">3 hours ago</span>' })}
-      ${mCard({ img: 'nm_b_m3', cat: 'NRL', t: 'Jürgen Klopp announces decision to step down', meta: '<span class="livetag"><i></i><span class="trim">Live blog</span></span>' })}
+      ${mCard({ img: 'mi_sq1', cat: 'NBA', t: '‘Actions speak louder’: Angry All-Star breaks silence on bombshell', meta: '<span class="meta trim">1m ago</span>' })}
+      ${mCard({ img: 'nm_c1_m1', cat: 'AFL', t: '12-club bidding war; contender set to be raided: 61 off-contract', meta: '<span class="meta trim">3 hours ago</span>' })}
+      ${mCard({ img: 'nm_b_m1', cat: 'Premier League', t: 'Jürgen Klopp announces decision to step down', meta: '<span class="livetag"><i></i><span class="trim">Live blog</span></span>' })}
     </div>
     <a class="ad" style="background-image:url('img/ad_binge_p.jpg')" data-soon="1" aria-label="Advertisement: Kayo, watch live footy, not ads"></a>
   </div>

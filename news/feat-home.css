@@ -1,0 +1,27 @@
+/* Desktop Home: news clusters between the rails (feat-home.js). Cards are the desktop News components
+   (lgcard, mcard, scard, Today's News rail tile); only the Home layout around them lives here. */
+.fh { padding: 12px 64px 0; display: flex; flex-direction: column; gap: 16px; }
+.fh:not(.fhr) { margin: 12px 0 8px; }
+.fhh { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+.fh h2 { margin: 0; font-size: 24px; line-height: 1.32; font-weight: 700; }
+.fhh .more { padding: 4px 0; }
+.fht2 { display: flex; align-items: center; gap: 12px; }
+.fhi { width: 32px; height: 32px; border-radius: 6px; background: var(--surface-neutral); display: grid; place-items: center; flex: none; }
+.fhi svg { width: 20px; height: 20px; }
+/* Top Stories: lead story + two columns of medium cards, 480 high as the News page clusters */
+.fht .fhb { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px 32px; height: 480px; }
+.fht .fhb .lgcard { min-width: 0; }
+.fht .fhb .lgcard .hl { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.fht .fhb .lgcard .dsc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.fht .mcards { min-width: 0; }
+/* Sport clusters: four stories in a row, the rail width */
+.fhs .fhg { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+/* News rail layout: cluster header sits in the rail header */
+.fhr .rh { align-items: center; }
+.fhr .rh .fht2 h2 { font-size: 24px; }
+.fht .catd { font-size: 12px; font-weight: 700; letter-spacing: .12px; }
+/* Today's News grid (Mon to Wed) lines up with the rails instead of the 958 News column */
+#stage .hng > .col { width: auto; max-width: none; margin: 0 64px; }
+#stage .hng .sh { padding: 12px 0 16px; }
+#stage .hng .sh h2 { font-size: 24px; line-height: 1.32; font-weight: 700; letter-spacing: 0; }
+#stage .hng { background: linear-gradient(180deg, rgba(8,14,18,0) 0, rgba(8,14,18,.72) 64px, #080e12 200px); }

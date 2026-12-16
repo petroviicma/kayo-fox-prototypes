@@ -5,10 +5,10 @@ const adBlock = (k, h) => `<div class="aad"><span>Advertisement</span><a class="
 const TAIL = ['If what Tindall says is true, it suggests this was either masterminded by Lomax _ or his agent _ who approached R360, knowing Lomax still had three years to run on his existing Parramatta deal.', 'Taking that into account, I can’t believe the game is even considering letting him back in 2026.', 'Surely Lomax needs to take accountability for his actions, or he should take it up with his agent Clinton Schifcofske. But the NRL cannot possibly abandon Parramatta and their fans, while giving a rival club as powerful as the Storm a leg-up. And it wouldn’t matter if it was the Storm, the Tigers or the Broncos.'];
 const END = ['Surely a contract must stand for something in our game.', 'The NRL is hoping the Storm and the Eels can come to a resolution and work out a deal that is acceptable for both clubs. But if that doesn’t happen, Lomax should not be allowed back any time soon.', 'Even though R360 is on the backburner for now, there is every chance it could remerge following the Rugby World Cup at the end of 2027. The NRL has talked tough with its threat of 10-year bans.', 'The time has come to walk the walk.'];
 
-SCREENS.article = () => `${header('news')}
+const lomaxPage = (h1) => `${header('news')}
   <article class="art">
     <div class="ah"><span class="eb">NRL</span><span class="sb">McLaren as top favorite</span>
-      <h1>Inside fiery NRL meeting as clubs turn on Storm over Lomax plot: Crawls</h1>
+      <h1>${h1 || 'Inside fiery NRL meeting as clubs turn on Storm over Lomax plot: Crawls'}</h1>
       <div class="by"><span><b>Mike Stencil</b> from <b>Fox Sports</b></span><span class="d">5m ago<i class="dot3"></i>5m read</span></div></div>
     <div class="img hero" ${bg('ar_0')}></div>
     ${share()}
@@ -42,7 +42,53 @@ SCREENS.article = () => `${header('news')}
       ${paras(END)}
     </div>
     ${share()}
-    <section class="relx"><h2>Related news</h2>${[['Formula 1', 'Charles Leclerc signs new Ferrari contract to remain with team beyond 2024 Formula 1 season', 'DAZN.com'], ['Motor sport', 'Wild 2025 rider market is adding early pressure', 'Motorsport'], ['Formula 1', 'Jürgen Klopp announces decision to step down as Liverpool manager', 'Motorsport'], ['Formula 1', 'Haas set date for 2024 reveal as car launch season edges closer', 'DAZN.com'], ['Formula 1', "Mercedes 'confrontation' predicted, lost Lewis Hamilton replacement", 'Motorsport']].map(([c, t, s], i) => `
-      <div class="rx" data-go="article"><div class="tx"><div><span class="cat">${c}</span><h4>${t}</h4></div><div class="meta"><span class="s">${ICON.dazn}<span>${s}</span></span><span class="d">0m ago</span></div></div><div class="img" ${bg(`ar_${5 + i}`)}></div></div>`).join('')}</section>
+    ${relatedX('lomax')}
   </article>
   ${footer()}`;
+
+
+// D24: data-driven article page (same layout as the Lomax article). Stories live in content-articles.js (KART).
+function relatedX(id) {
+  const a = window.KART && KART.get(id); if (!a) return '';
+  return `<section class="relx"><h2>Related news</h2>${KART.related(a, 5).map(r => `
+      <div class="rx" data-go="article" data-art="${r.id}"><div class="tx"><div><span class="cat">${r.eb}</span><h4>${r.t}</h4></div><div class="meta"><span class="s">${ICON.dazn}<span>Kayo</span></span><span class="d">${r.ago || '1h ago'}</span></div></div><div class="img" ${bg(r.img)}></div></div>`).join('')}</section>`;
+}
+function nextFixture(n) {
+  return `<div class="bet"><div class="bt">${n.t}</div><div class="bc">
+        <div class="smeta small"><div class="ml">${n.meta.map(m => `<span>${m}</span>`).join('<span class="sdot"></span>')}</div>${PBBTN}</div>
+        <div class="bts">${n.teams.map(([l, nm, o]) => `<div class="btr"><span class="sn"><img src="img/${l}.png" alt="">${nm}</span><span>${o}</span></div>`).join('')}</div>
+        <button class="sbtn" data-go="${n.go || 'match-centre'}">Match Center</button></div></div>`;
+}
+function storyPage(a) {
+  const pos = a.pos ? `;background-position:${a.pos}` : '';
+  return `${header('news')}
+  <article class="art" data-kart="${a.id}">
+    <div class="ah"><span class="eb">${a.eb}</span>${a.sb ? `<span class="sb">${a.sb}</span>` : ''}
+      <h1>${a.t}</h1>
+      <div class="by"><span><b>${a.by}</b> from <b>Kayo Sports</b></span><span class="d">${a.ago}<i class="dot3"></i>${a.read}</span></div></div>
+    <div class="img hero" style="background-image:url('img/${a.img}.jpg')${pos}"></div>
+    ${share()}
+    <div class="lvb"><span><b>Live now on Kayo Sports.</b> No ad breaks siren to siren.</span><button class="wl" data-go="match-centre">Watch Live${ICON.arrowUpRight}</button></div>
+    <div class="body">
+      <p class="lead">${a.lead}</p>
+      ${paras(a.p1)}
+      <a class="img bnr" style="background-image:url('img/ad_binge_w.jpg')" data-soon="1" aria-label="Advertisement: Every game live on Kayo"></a>
+      <h2>${a.h2a}</h2>
+      ${paras(a.p2)}
+      ${a.fig ? `<figure class="cap"><div class="img" ${bg(a.fig[0])}><span class="src">Source: Supplied</span></div><figcaption>${a.fig[1]}</figcaption></figure>` : ''}
+      ${paras(a.p3)}
+      ${a.next ? nextFixture(a.next) : ''}
+      ${adBlock('ad_binge_w', 315)}
+      ${a.h2b ? `<h2>${a.h2b}</h2>` : ''}
+      ${paras(a.p4 || [])}
+    </div>
+    ${share()}
+    ${relatedX(a.id)}
+  </article>
+  ${footer()}`;
+}
+SCREENS.article = () => {
+  const a = window.KART && KART.get(window.CUR_ART);
+  if (!a || a.native) return lomaxPage(a && a.t);
+  return storyPage(a);
+};

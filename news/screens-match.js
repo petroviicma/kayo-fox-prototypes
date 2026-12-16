@@ -1,10 +1,11 @@
 // Match Centre (Figma 22316:40377)
 (function () {
-  const MC_TICKS = [
-    { g: 'AFL', cards: [{ st: 'Today', tm: '20:00', a: ['WCE', '-', null], b: ['FRE', '-', 'tk1_b'], pre: 1 }] },
-    { g: '', cards: [{ live: 1, tm: '‘26', a: ['RIC', '1', 'tk2_a'], b: ['CAR', '0', 'tk2_b'] }] },
-    { g: '', cards: [{ st: 'Qualifiers', tm: '20:00', a: ['COL', '-', null], b: ['GEE', '-', null], pre: 1 }, { live: 1, tm: 'Q3', a: ['BRI', '36', 'tm_lions', 1], b: ['GEE', '29', 'tm_gee', 1], sel: 1 }] },
-    { g: '', cards: [{ live: 1, tm: 'Q3', a: ['ENG', '1', null], b: ['NZE', '0', null] }, { st: 'Today', tm: '20:00', a: ['SYD', '-', 'tk6_a'], b: ['WB', '-', 'tk6_b'], pre: 1 }, { st: '08 jul', won: 'SF WON', a: ['SF', '187/5', 'tk7_a', 1], b: ['SEA', '121/9', 'tk7_b', 0, 1] }] }
+  // Ticker on the Match Centre: real fixtures with their own crests (every card opens that match's Match Centre)
+  const MC_TICKS = window.MC_TICKS = [
+    { g: 'AFL', cards: [{ st: 'Today', tm: '19:40', a: ['COL', '-', 'ml_col'], b: ['PTA', '-', 'ml_port'], pre: 1 }] },
+    { g: '', cards: [{ live: 1, tm: 'Q2', a: ['GWS', '41', 'ml_gws'], b: ['SYD', '38', 'mb_swans'] }] },
+    { g: '', cards: [{ st: 'Tomorrow', tm: '16:35', a: ['GCS', '-', 'ml_gcs'], b: ['ADE', '-', 'rc_ade'], pre: 1 }, { live: 1, tm: 'Q3', a: ['BRI', '36', 'tm_lions', 1], b: ['GEE', '29', 'tm_gee', 1], sel: 1 }] },
+    { g: 'Football', cards: [{ live: 1, tm: '‘62', a: ['ARS', '1', 'ml_ars'], b: ['MCI', '0', 'ml_mci'] }, { st: 'Today', tm: '20:00', a: ['TOT', '-', 'ml_tot'], b: ['AVL', '-', 'ml_avl'], pre: 1 }, { st: '08 Jul', won: 'RMA WON', a: ['RMA', '2', 'ml_rma', 1], b: ['BAY', '1', 'ml_bay', 0, 1] }] }
   ];
   const btn = (t, go, ico = ICON.chevRightMd) => `<button class="pbtn" ${go ? `data-go="${go}"` : 'data-soon="1"'}><span class="trim">${t}</span>${ico}</button>`;
   const TABS = ['Summary', 'Team Stats', 'Player Stats', 'Timeline', 'Line-ups'];

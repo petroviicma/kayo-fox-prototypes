@@ -9,6 +9,7 @@ const ROUTES = [
   { id: 'scores-football', label: 'Score Centre / Football' },
   { id: 'article', label: 'Article' },
   { id: 'video', label: 'Videos' },
+  { id: 'watch', label: 'Video player' },
   { id: 'latest', label: 'Football / Latest' },
   { id: 'opinion', label: 'Football / Opinion' },
   { id: 'match-centre', label: 'Match Centre' }

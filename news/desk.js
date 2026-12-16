@@ -108,7 +108,7 @@
 
   // ---------- Home A/B (desktop): Mon to Wed puts Today's News right under the hero ----------
   const NEWS = [['nm_top_lg', 'NRL', 'Inside fiery NRL meeting as clubs turn on Storm over Lomax plot', '1h ago'], ['nm_c2_lg', 'Premier League', 'Madueke strikes late as Arsenal edge Forest', '2h ago'],
-    ['nm_s5', 'Football', 'Derby demolition: Brighton smash Palace 5-0 as Gómez scores stunner', '3h ago', 'derby'], ['nm_top_m1', 'NBA', '‘Actions speak louder’: Angry All-Star breaks silence on bombshell', '3h ago'],
+    ['nm_s5', 'Football', 'Derby demolition: Brighton smash Palace 5-0 as Gómez scores stunner', '3h ago', 'derby'], ['nm_s4', 'NBA', '‘Actions speak louder’: Angry All-Star breaks silence on bombshell', '3h ago'],
     ['nm_c1_lg', 'AFL', 'Viney opens up on Demons exit after Eagles switch', '4h ago'], ['nm_s1', 'NBA', 'Nuggets injury blow: Jokic faces six-week wait after knee sprain', '5h ago'],
     ['nm_s2', 'AFLW', 'One-point thriller: Giants stun Hawks to leave finals hopes on edge', '6h ago'], ['nm_top_m2', 'AFL', '12-club bidding war; contender set to be raided', '7h ago']];
   const art = x => x[4] ? `data-go="article" data-art="${x[4]}"` : 'data-go="article"';

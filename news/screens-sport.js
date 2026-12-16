@@ -52,7 +52,7 @@ SCREENS.sport = () => {
       ${mCard({ img: 'sp_2', cat: 'Football', t: 'Will Liverpool ever see the best version of Florian Wirtz?', meta: '<span class="meta trim">3 hours ago</span>' })}
       ${mCard({ img: 'sp_3', cat: 'Football', t: 'Real Madrid demand resignation of Javier Tebas over comparison', meta: LIVE })}
     </div>
-    <div class="latest"><h3>Latest News</h3><ul>${['Teen wildcard stuns top seed to book a dream spot in first Grand Slam quarter-final', 'Late goal seals derby win as home fans erupt', 'Aussie surfer rides giant wave to claim breakthrough title', '‘We never gave up’: Captain hails stunning comeback after a dramatic extra-time finish', 'Injury blow forces star out on eve of season opener', 'From local club to world stage: Rising sprint star earns first call-up for national squad', 'Cricket fans brace for thriller as rivals name final squads'].map(t => t.startsWith('Late goal') ? `<li data-go="article" data-art="derby">${t}</li>` : `<li data-go="article">${t}</li>`).join('')}</ul></div>
+    <div class="latest"><h3>Latest News</h3><ul>${['Teen wildcard stuns top seed to book a dream spot in first Grand Slam quarter-final', 'Late goal seals derby win as home fans erupt', 'Young Aussie star makes history at Under-19 World Cup', 'Late winner sends Real Madrid top of the league phase', 'Nuggets injury blow: Jokic faces six-week wait', 'One-point thriller: Giants stun Hawks to leave finals hopes on edge', 'Cricket fans brace for thriller as rivals name final squads'].map(t => t.startsWith('Late goal') ? `<li data-go="article" data-art="derby">${t}</li>` : `<li data-go="article">${t}</li>`).join('')}</ul></div>
   </div>
   <div class="col rule" style="margin-top:24px;margin-bottom:20px"></div>
   ${grid6('sp', 4)}

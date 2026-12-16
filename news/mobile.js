@@ -49,7 +49,7 @@ const MOB = (function () {
   const U = { sub: true };
   const LS = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
   const LSW = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  const PREF = { spoil: LS('kn_spoil', '1') === '1', day: LS('kn_day', 'game'), light: LS('kn_light', '0') === '1' };
+  const PREF = { spoil: LS('kn_spoil', '1') === '1', day: LS('kn_day', 'game'), light: LS('kn_light', '0') === '1', nav: LS('kn_nav', 'a') === 'b' ? 'b' : 'a' };
   const SPOILRE = /\b\d{1,3}\s?[–-]\s?\d{1,3}\b|\b(beat|beats|defeat|defeats|thrash|thrashes|dominate|dominates|edge|edges|hold off|holds off|stun|stuns|clinch|clinches|seal|seals|win over|perfect at home|winner)\b/i;
 
   // ---------- data ----------
@@ -87,7 +87,7 @@ const MOB = (function () {
 
   // ---------- shared pieces ----------
   const top = (o = {}) => `<div class="mtop${o.over ? ' over' : ''}${o.pills && !o.over && !o.back ? ' hp' : ''}">${o.back ? `<div class="mhd back"><button class="mib tap" data-a="back" aria-label="Back">${I.chev}</button><h1>${o.back}</h1></div>`
-    : `<div class="mhd"><span class="lg">${kayo()}</span><div class="r"><button ${A('go', 'data-s="browse"')} aria-label="Search"><span class="mib">${I.search}</span></button><button ${A('soon')} aria-label="Cast"><span class="mib">${I.cast}</span></button><button class="mav tap" data-a="prefs" aria-label="Profile settings"><img src="img/hdr_avatar.png" alt=""></button></div></div>`}${o.pills || ''}</div>`;
+    : `<div class="mhd"><span class="lg">${kayo()}</span><div class="r">${PREF.nav === 'b' ? '' : `<button ${A('go', 'data-s="browse"')} aria-label="Search"><span class="mib">${I.search}</span></button>`}<button ${A('soon')} aria-label="Cast"><span class="mib">${I.cast}</span></button><button class="mav tap" data-a="prefs" aria-label="Profile settings"><img src="img/hdr_avatar.png" alt=""></button></div></div>`}${o.pills || ''}</div>`;
   const h2 = (t, o = {}) => `<h2 class="mh2${o.x ? ' x' : ''}${o.g ? ' g' : ''}">${o.ic ? `<span class="ti"><span class="lg">${o.ic}</span>${t}</span>` : t}${o.more ? `<span ${A(o.more[0], o.more[1])}><span class="sa">${o.more[2] || 'Show all'}${I.chev}</span></span>` : ''}</h2>`;
   const lg = o => `<div class="mlg" ${A('go', `data-s="art" data-art="${o.art || 'ucl'}"`)}><div class="mimg" ${bgi(o.img)}></div><h3>${o.t}</h3>${o.d ? `<p>${o.d}</p>` : ''}<div class="mmeta"><b>${o.c}</b><span>${o.ago || '1m ago'}</span></div></div>`;
   const li = o => `<div class="mli" ${A('go', `data-s="art" data-art="${o.art || 'ucl'}"`)}><div class="tx"><div><div class="c">${o.c}</div><h4>${o.t}</h4></div>${o.live ? '<span class="mlive"><i></i>Live blog</span>' : `<div class="mmeta">${o.src ? SRC : ''}<span>${o.ago || '1m ago'}</span></div>`}</div><div class="mimg" ${bgi(o.img)}></div></div>`;
@@ -95,7 +95,7 @@ const MOB = (function () {
     'Rugby League': ['Panthers dominate Broncos to stay perfect at home', 'Eels confirm stance on Lomax release', 'Souths star cleared to play after judiciary scare', 'Five things we learned from Round 18'],
     'Australian Rules': ['AFL trade deadline: Seven deals in frantic final 15 minutes', 'Cats hold off Lions in Super Saturday thriller', 'Will Brodie retires as Port Adelaide delists two forwards', 'Roos roar clear: Garner stars in 52-point win'],
     Basketball: ['Nuggets injury blow: Jokic faces six-week wait', 'Celtics outlast Lakers in TD Garden classic', 'Heat edge Nets as Butler takes over late', 'Power rankings: Thunder still the team to beat'] };
-  const latest = (items, art) => `<div class="mlatest"><h4>Latest News</h4><ul>${items.map((t, i) => `<li${i === 0 ? ` ${A('go', `data-s="art" data-art="${art}"`)}` : ''}>${t}</li>`).join('')}</ul></div>`;
+  const latest = (items, art) => `<div class="mlatest"><h4>Latest News</h4><ul>${items.map((t, i) => `<li ${A('go', i === 0 ? `data-s="art" data-art="${art}"` : 'data-s="art"')}>${t}</li>`).join('')}</ul></div>`; // D8: every headline opens its story (content-articles.js resolves the rest by headline)
   const g2 = items => `<div class="mg2">${items.map(([img, c, t, ago]) => `<div ${A('go', 'data-s="art" data-art="ucl"')}><div class="mimg" ${bgi(img)}></div><div class="c">${c}</div><h4>${t}</h4><div class="t">${ago || '2h ago'}</div></div>`).join('')}</div>`;
   const vc = (k, d, h = 210, w) => `<div class="mimg mvc" ${bgi(k)} style="height:${h}px${w ? ';width:' + w + 'px' : ''}"><span class="vpl">${typeof ICON !== 'undefined' ? ICON.daznPlay : ''}</span><span class="vdu">${d}</span></div>`;
   const T10ALL = [['mi_v1', 'Cricket', 'Beardman gets Smith!'], ['mi_v2', 'Tennis', 'AO Wrap: Prestons first grand slam win'], ['t10_3', 'Cricket', 'Young Aussie star makes history!'], ['t10_4', 'Football', 'Bicycle-kick stunner lights up the derby'], ['t10_5', 'Motorsport', 'Lap one chaos: Verstappen charges through the pack'], ['t10_6', 'AFL', 'Lachie Neale tipped for major move at end of 2026'], ['t10_7', 'NRL', 'Roosters run in a length-of-the-field try'], ['t10_8', 'Basketball', 'The Last Dance: Jordan and Pippen’s best plays'], ['t10_9', 'Rugby', 'O’Mahony’s emotional farewell at the Aviva'], ['t10_10', 'Football', 'Late winner sends Madrid’s women into the final']];
@@ -109,9 +109,24 @@ const MOB = (function () {
   const upcOld = m => { const M = MATCH[m]; return `<div class="mup"><div class="mt"><span>${M.comp} ${I.dot} ${M.rnd}</span></div><div class="tm" ${A('go', `data-s="mc" data-m="${m}" data-st="pre"`)}><div><img src="img/${M.a[2]}" alt=""><b>${M.a[1]}</b></div><span>${M.pre}<br>Tomorrow</span><div><img src="img/${M.b[2]}" alt=""><b>${M.b[1]}</b></div></div><button class="bt tap" data-a="go" data-s="mc" data-m="${m}" data-st="pre">Match Centre</button></div>`; };
 
   // ---------- pills (Secondary navigation, alternative = explore pattern) ----------
-  const NEWS_PILLS = ['Rugby League', 'Australian Rules', 'Football', 'Motorsport', 'Cricket', 'Basketball', 'Boxing', 'MMA', 'Golf'];
+  // Pill navigation, same approach as desktop. Sport level: Figma 22554:616002 (none selected) / 22556:604075 (selected).
+  // Competition / team level: Figma "Pill navigation" 22346:446258 (selected pill with close, separator, filter pills).
+  const NEWS_PILLS = ['NRL', 'AFL', 'Football', 'Motorsport', 'Cricket', 'Basketball', 'Boxing', 'MMA', 'Golf'];
+  const PILL_SP = { NRL: 'Rugby League', AFL: 'Australian Rules' };
+  const PFILTERS = ['Latest', 'Scores', 'Standings', 'Video', 'Opinion'];
+  const PSEP = '<svg class="psep" width="16" height="28" viewBox="0 0 16 28" fill="none" aria-hidden="true"><path d="M7.3335 4H8.66683V24H7.3335V4Z" fill="#4D5457"/></svg>';
   function pills(ctx) {
-    if (!ctx || !ctx.sp) return `<div class="mpills cat">${NEWS_PILLS.map(p => `<button class="mpill mcat tap" data-a="pick" data-sp="${p}">${si(p)}${p}</button>`).join('')}</div>`;
+    if (ctx && ctx.flow === 'x') return pillsX(ctx);
+    if (!ctx || !ctx.sp || (!ctx.se && !ctx.tm)) {
+      const cur = ctx && ctx.sp;
+      return `<div class="mpills cat">${NEWS_PILLS.map(p => { const sp = PILL_SP[p] || p, on = sp === cur;
+        return `<button class="mpill mcat tap${on ? ' on' : ''}" data-a="${on ? 'clear' : 'pick'}" data-sp="${p}" data-flow="news"${on ? ` aria-pressed="true" aria-label="${p}, selected. Tap to clear"` : ''}>${si(sp)}${p}</button>`; }).join('')}</div>`;
+    }
+    const lab = ctx.tm || ctx.se, up = ctx.tm ? 'team' : 'comp';
+    return `<div class="mpills pnav"><button class="mpill mpx tap" data-a="pclear" data-up="${up}" data-sp="${ctx.sp}" data-se="${ctx.se || ''}" aria-label="Clear ${lab}">${I.close}<span>${lab}</span></button>${PSEP}<span class="pfl">${PFILTERS.map(f => `<button class="mpill mpf tap" data-a="pf" data-v="${f}">${f}</button>`).join('')}</span></div>`;
+  }
+  // Explore pattern (flow x, from Search) keeps its own segmented dropdown pills
+  function pillsX(ctx) {
     const flow = ctx.flow || 'news', sp = ctx.sp, se = ctx.se || (ctx.tm ? SER_DEF[sp] || '' : '');
     const seLogo = ((SERIES[sp] || []).find(r => r[0] === se) || [])[1] || 'ms_nba.png';
     const b = (cls, a, inner) => `<button class="pseg ${cls} tap" ${a} data-flow="${flow}" data-sp="${sp}">${inner}</button>`;
@@ -183,7 +198,7 @@ const MOB = (function () {
     ${h2('Top Stories', { x: 1, g: 1 })}<p class="msub">Wednesday, 16 April</p>
     ${lg({ img: 'nm_top_lg', t: 'Inside fiery NRL meeting as clubs turn on Storm over Lomax plot: Crawls', d: 'Melbourne Storm have come under heavy fire from rival clubs over their pursuit of Zac Lomax.', c: 'NRL', art: 'lomax' })}
     <div style="margin-top:8px">${li({ img: 'sp_17', c: 'La Liga', t: 'Barcelona’s next chapter: The key questions facing the club', art: 'barca' })}${li({ img: 'mi_sq2', c: 'Football', t: 'Transfer watch: The players and positions on clubs’ radar', art: 'barca' })}${li({ img: 'mi_sq3', c: 'Football', t: 'Harry Kane wins 2026 Ballon d’Or in Paris', live: 1 })}</div>
-    ${latest(['Champions League draw: Real Madrid and Bayern meet again', 'Late goal seals derby win as home fans erupt', 'Aussie surfer rides giant wave to claim breakthrough title', '‘We never gave up’: Captain hails stunning comeback', 'Injury blow forces star out on eve of season opener'], 'ucl')}
+    ${latest(['Champions League draw: Real Madrid and Bayern meet again', 'Late goal seals derby win as home fans erupt', 'Young Aussie star makes history at Under-19 World Cup', 'Late winner sends Madrid top', 'Nuggets injury blow: Jokic faces six-week wait'], 'ucl')}
     <div class="mrule"></div>
     ${g2([['mi_n43a', 'AFL', '“Strange situation”: Sydney star’s injury puzzle ahead of finals'], ['mi_n43b', 'Formula 1', 'Hamilton and Russell: “Ferrari move was the right call”'], ['nm_s1', 'NBA', 'Nuggets injury blow: Jokic faces six-week wait'], ['nm_s4', 'NBA', 'Countdown is on: NBA locks in tip-off for new season']])}
     ${upcoming(['rma', 'nap'])}
@@ -191,7 +206,7 @@ const MOB = (function () {
     ${top10(T10ALL)}
     <div class="mrule"></div>
     ${lg({ img: 'nm_b_lg', t: 'McLaren as top favorite: DAZN and Queensberry Promotions confirm landmark exclusive global agreement', d: 'The sports streamer and the Frank Warren-led promotion will team up from next year.', c: 'Boxing', art: 'ucl' })}
-    <div style="margin-top:8px">${li({ img: 'nm_b_m1', c: 'NBA', t: '‘Actions speak louder’: Angry All-Star breaks silence on bombshell' })}${li({ img: 'nm_b_m2', c: 'AFL', t: '12-club bidding war; contender set to be raided — 61 off-contract' })}</div>
+    <div style="margin-top:8px">${li({ img: 'nm_b_m1', c: 'NBA', t: '‘Actions speak louder’: Angry All-Star breaks silence on bombshell' })}${li({ img: 'nm_b_m2', c: 'AFL', t: '12-club bidding war: contender set to be raided, 61 off-contract' })}</div>
     ${vAd()}
     ${trending()}
     ${h2('Aussie Rules', { ic: `<img src="img/as_aus-rules.png" alt="">`, more: ['pick', 'data-sp="Australian Rules"', 'More'] })}
@@ -220,10 +235,10 @@ const MOB = (function () {
     ${latest(LATEST[ctx.sp] || (C0 ? C0.t.slice(4) : LATEST.Football), 'ucl')}
     <div class="mrule"></div>${g2(G)}
     ${t10h(`Top 10 ${ctx.sp} Videos`)}${top10([...T10, ...T10ALL].slice(0, 10))}
-    ${h2('Videos', { more: ['go', 'data-s="video"', 'More'] })}<div class="mlg tap" data-a="go" data-s="play" data-m="vod" data-ti="Arsenal held by 10-man Chelsea">${vc('sp_10', '12:40', 193)}<h3 style="font-size:18px">Arsenal held by 10-man Chelsea, Isak ends drought to fire for Liverpool</h3><div class="mmeta"><b>${ctx.sp}</b><span>12m ago</span></div></div><div style="height:16px"></div>${vrows([['sp_12', ctx.sp, 'Premier League: talking points'], ['sp_13', ctx.sp, 'Inside the dressing room'], ['sp_14', ctx.sp, 'Best saves of the round']])}
+    ${ctx.sp === 'Cricket' ? `${h2('Videos', { more: ['go', 'data-s="video"', 'More'] })}<div class="mlg tap" data-a="go" data-s="play" data-m="vod" data-ti="Day two highlights: England fight back">${vc('vd_3', '12:40', 193)}<h3 style="font-size:18px">Day two highlights: England fight back as Head falls for 152</h3><div class="mmeta"><b>Cricket</b><span>12m ago</span></div></div><div style="height:16px"></div>${vrows([['vd_2', 'Cricket', 'Test cricket: talking points'], ['mi_v1', 'Cricket', 'Inside the dressing room'], ['nm_t10_3', 'Cricket', 'Best catches of the summer']])}` : `${h2('Videos', { more: ['go', 'data-s="video"', 'More'] })}<div class="mlg tap" data-a="go" data-s="play" data-m="vod" data-ti="Arsenal held by 10-man Chelsea">${vc('sp_10', '12:40', 193)}<h3 style="font-size:18px">Arsenal held by 10-man Chelsea, Isak ends drought to fire for Liverpool</h3><div class="mmeta"><b>${ctx.sp}</b><span>12m ago</span></div></div><div style="height:16px"></div>${vrows([['sp_12', ctx.sp, 'Premier League: talking points'], ['sp_13', ctx.sp, 'Inside the dressing room'], ['sp_14', ctx.sp, 'Best saves of the round']])}`}
     ${fb ? `${h2('La Liga', { ic: '<img src="img/rq_laliga.png" alt="">', more: ['sheet', 'data-s="series" data-flow="news" data-sp="Football"', 'More'] })}${lg({ img: 'sp_15', t: 'Real Madrid’s tactical blueprint: Inside Ancelotti’s approach', c: 'La Liga' })}<div style="margin-top:8px">${li({ img: 'sp_16', c: 'La Liga', t: 'La Liga transfer watch: How clubs build for the future' })}${li({ img: 'sp_18', c: 'La Liga', t: 'La Liga tactics: Why the wide players matter', live: 1 })}</div>
     ${vAd()}
-    ${h2('Premier League', { ic: '<img src="img/rq_pl.png" alt="">' })}${g2([['sp_25', 'Premier League', 'Jürgen Klopp announces decision to step down'], ['sp_26', 'Premier League', 'Liverpool after Klopp: The challenge of following a club great'], ['sp_27', 'Premier League', 'Premier League title race: Why squad depth matters'], ['sp_28', 'Premier League', 'Transfers: How clubs plan their next move']])}` : ''}` };
+    ${h2('Premier League', { ic: '<img src="img/rq_pl.png" alt="">', more: ['pickse', 'data-sp="Football" data-se="Premier League"', 'More'] })}${g2([['sp_25', 'Premier League', 'Jürgen Klopp announces decision to step down'], ['sp_26', 'Premier League', 'Liverpool after Klopp: The challenge of following a club great'], ['sp_27', 'Premier League', 'Premier League title race: Why squad depth matters'], ['sp_28', 'Premier League', 'Transfers: How clubs plan their next move']])}` : ''}` };
   };
   const COMP = {
     'FIFA World Cup': { logo: null, img: ['cp_0', 'cp_1', 'cp_2', 'cp_3', 'cp_4', 'cp_5', 'cp_6', 'cp_7'], t: ['World Cup 2026: The ultimate guide to the 48-team tournament', 'Pochettino names provisional USA squad', 'Mbappé: “This is the one trophy that matters”', 'Socceroos book their place with win in Jeddah', 'Group of death: The draw’s toughest groups', 'Host cities ready for record crowds', 'Five breakout stars to watch', 'Messi confirms he will play'] },
@@ -236,6 +251,7 @@ const MOB = (function () {
     AFL: { logo: 'mb_afl.png', img: ['nm_c1_lg', 'nm_c1_m1', 'nm_c1_m2', 'nm_c1_m3', 'mc_hl1', 'mc_hl2', 'mc_hl3', 'mi_feat'], t: ['Viney opens up on Demons exit after Eagles switch', 'AFL trade deadline: Seven deals in frantic final 15 minutes', 'North leads race for delisted Tigers ruck', 'Will Brodie retires as Port Adelaide delists two forwards', 'Cats hold off Lions in Super Saturday thriller', 'Cameron kicks five as Geelong go top', 'Dangerfield: “This group is ready”', 'Lions roar: Bailey stars at the Gabba'] },
     AFLW: { logo: 'rq_aflw.png', img: ['nm_c1_s2', 'nm_c1_s1', 'nm_c1_s3', 'mc_hl4', 'nm_c1_m2', 'mc_hl1', 'nm_c1_m1', 'mi_prev'], t: ['Roos roar clear: Garner stars in 52-point win', 'Finals push: Dockers edge Saints', 'Lions’ AFLW stars sign extensions', 'Crows confirm AFLW captain for 2027', 'AFLW Team of the Week', 'Swans clinch first AFLW final', 'Best goals of the AFLW round', 'Bombers rookie wins Rising Star nod'] },
     VFL: { logo: 'rq_vfl.png', img: ['mc_hl2', 'nm_c1_m3', 'mc_hl3', 'nm_c1_m1', 'mc_hl4', 'nm_c1_s3', 'mc_hl1', 'nm_c1_m2'], t: ['VFL grand final preview', 'Young Cat earns AFL debut call-up', 'Box Hill seal top spot', 'VFL Team of the Year named', 'Werribee star wins Liston Trophy', 'Five VFL players set for the draft', 'Casey hold off Footscray', 'Coach of the Year announced'] },
+    'Test Cricket': { logo: 'ql_test.png', img: ['mi_st1', 'sp_13', 'vd_2', 'mi_v3', 'vd_3', 'mi_sc2', 'mi_v1', 'sp_12'], t: ['Beardman gets Smith as England fight back on day two', 'Head smashes century as Australia take control', 'Cummins confirms fitness for Boxing Day Test', 'Selectors name uncapped quick for ODI series', 'Young Aussie star makes history at Under-19 World Cup', 'England coach backs top order despite collapse', 'Five takeaways from the first Test', 'Spinner ruled out of tour with finger injury'] },
     NBA: { logo: 'ms_nba.png', img: ['nm_s1', 'nm_s4', 'mi_sq1', 'mi_sq4', 'nm_b_m1', 'sc_cv_3', 'sc_cv_4', 'nm_s1'], t: ['Nuggets injury blow: Jokic faces six-week wait', 'Countdown is on: NBA locks in tip-off', 'Cavaliers beat Wolves in OT', 'Bronny James’ breakout night', '‘Actions speak louder’: All-Star breaks silence', 'Celtics outlast Lakers in classic', 'Heat edge Nuggets late', 'Power rankings: Thunder still on top'] }
   };
   SC.comp = p => { const c = COMP[p.se] || COMP['FIFA World Cup']; const ctx = { sp: p.sp || 'Football', se: p.se, seLogo: c.logo };
@@ -356,18 +372,19 @@ const MOB = (function () {
     if (tab === 'Timeline') return `<div style="height:16px"></div>${SPW(tl, st)}`;
     if (tab === 'Live updates') return `<div style="height:16px"></div>${SPW(tl, st)}`;
     if (tab === 'Lineups') return `<div style="height:16px"></div><div class="mcd"><h3>Line-ups</h3>${[M.a, M.b].map(t => `<div class="mrow" style="font-weight:700;gap:10px;justify-content:flex-start"><img src="img/${t[2]}" alt="" style="width:24px;height:24px;object-fit:contain">${t[0]}</div>`).join('')}<p style="font-size:14px;color:#b3b9bb;margin:12px 0 0">Teams are confirmed 60 minutes before the first bounce.</p></div>`;
-    if (st === 'pre') return `<div style="height:16px"></div><div class="mcd"><h3>Match preview</h3><p style="margin:0;font-size:14px;line-height:1.5;color:#c5c7ca">${M.t} at ${M.venue}. Kick-off ${M.pre}. Line-ups, live stats and the win probability will appear here once the game starts.</p></div><div style="height:16px"></div>${team}${ladder ? '<div style="height:16px"></div>' + ladder : ''}${trending()}`;
+    // Single column per Figma 22549:524391: Summary, Highlights, Top Players, Timeline, Head to head, Ladder, Binge, sport highlights.
+    // Widgets work in place; nothing inside the Match Centre body navigates away (see feat-mc.js).
+    const X = window.MCX, xo = X && X.fromMob(M, st);
+    const h2x = xo ? X.h2h(xo) : team, binge = X ? X.binge(1) : mcAd();
+    const lad = xo ? X.ladder(xo) : ladder;
+    const rail2 = xo ? `${h2(`${xo.S.label === 'Football' ? M.comp : xo.S.label} Highlights`, { ic: `<img src="img/as_${SPI[M.sp] || 'football'}.png" alt="">` })}<div class="mrail">${X.rail2Items(xo).map(([t, c, k, d]) => `<div class="mshow tap" style="width:240px">${vc(k, d, 135, 240)}<div class="t1" style="font-size:16px;margin-top:12px">${t}</div><div style="font-size:14px;color:#b3b9bb;margin-top:4px">${c}</div></div>`).join('')}</div>` : '';
+    if (st === 'pre') return `<div style="height:16px"></div><div class="mcd"><h3>Match preview</h3><p style="margin:0;font-size:14px;line-height:1.5;color:#c5c7ca">${M.t} at ${M.venue}. Kick-off ${M.pre}. Line-ups, live stats and the win probability will appear here once the game starts.</p></div><div class="mx-m">${h2x}${lad}${binge}</div>${rail2}<div style="height:16px"></div>`;
     return `<div style="height:16px"></div>${SPW(summary, st)}
-      ${h2('Highlights', { more: ['soon', '', ' '] })}<div class="mrail">${[['mi_prev', 'Lions’ best goals, grabs and big hits', 'AFL'], ['mi_prev2', 'Cameron’s five-goal haul', 'AFL'], ['mi_tile8', 'Dangerfield’s 30 touches', 'AFL']].map(([k, t, c]) => `<div class="mshow tap" style="width:300px" data-a="go" data-s="play" data-m="vod" data-ti="${t}">${vc(k, '08.15', 169, 300)}<div class="t1" style="font-size:16px;margin-top:12px">${t}</div><div style="font-size:14px;color:#b3b9bb;margin-top:4px">${c}</div></div>`).join('')}</div>
-      ${st === 'live' ? `<div style="height:20px"></div><div class="mcd mwp"><h3>Win Probability</h3><div class="wpb"><i style="width:48%;background:#2f6fe8"></i><i style="width:10%;background:#6d7377"></i><i style="width:42%;background:#e8317a"></i></div><div class="lg"><span>${M.a[0]} (48%)</span><span>Draw (10%)</span><span>${M.b[0]} (42%)</span></div></div>` : ''}
-      ${trending()}
+      ${h2('Highlights', { more: ['soon', '', ' '] })}<div class="mrail">${[['mi_prev', 'Lions’ best goals, grabs and big hits', 'AFL'], ['mi_prev2', 'Cameron’s five-goal haul', 'AFL'], ['mi_tile8', 'Dangerfield’s 30 touches', 'AFL']].map(([k, t, c], i) => afl ? [k, t, c] : xo ? [X.IMG[xo.sport][i], `${M[i % 2 ? 'b' : 'a'][0]} highlights`, M.comp] : [k, t, c]).map(([k, t, c]) => `<div class="mshow tap" style="width:300px">${vc(k, '08.15', 169, 300)}<div class="t1" style="font-size:16px;margin-top:12px">${t}</div><div style="font-size:14px;color:#b3b9bb;margin-top:4px">${c}</div></div>`).join('')}</div>
       <div style="height:16px"></div>${SPW(players, st)}
-      ${afl ? `<div style="height:16px"></div><div class="mcd"><h3>Super Saturday Live<span class="pbx tap" data-a="go" data-s="art" data-art="lomax">AFC Live Blog${I.chev}</span></h3><div class="mblog"><img src="img/av_max.png" alt=""><div><div class="bb"><b>Max Laughton</b>Welcome to Super Saturday live on Fox. The Cats and Lions are going head to head at GMHBA.</div><small>1 min ago</small></div></div></div>` : ''}
-      <div style="height:20px"></div>${mcAd()}
-      <div style="height:20px"></div>${SPW(tl, st)}<div style="height:16px"></div>${SPW(team, st)}${ladder ? '<div style="height:16px"></div>' + SPW(ladder, st) : ''}
-      ${h2('Recent matches', { more: ['soon', '', 'Full schedule'] })}${[[M.a, M.b, '000', '000'], [M.b, M.a, '000', '000']].map(([a, b], i) => `<div class="mrec"><div class="mt"><span>${M.comp} · ${i ? '2' : '9'} Sep 2026 · ${M.venue}</span><span class="mbadge ft">Full Time</span></div><div class="r"><span><img src="img/${a[2]}" alt="">${a[0]}</span>${[78, 91][i]}</div><div class="r"><span><img src="img/${b[2]}" alt="">${b[0]}</span>${[64, 85][i]}</div><div class="bts"><button class="tap" data-a="soon">Match Centre</button>${M.rights ? `<button class="g tap" data-a="go" data-s="play" data-m="vod" data-ti="${a[0]} vs. ${b[0]}: Full Replay">Full Replay</button>` : ''}</div></div>`).join('')}
-      <div style="height:12px"></div><div class="mlivebar"><span><b>Live now on Kayo Sports.</b> No ad breaks siren to siren.</span><button class="tap" data-a="watch" data-m="${m}" data-st="live">Watch Live${I.arrowUR}</button></div>
-      ${h2(afl ? 'Aussie Rules' : M.comp, { ic: `<img src="img/as_${SPI[M.sp] || 'football'}.png" alt="">` })}${lg({ img: afl ? 'nm_c1_lg' : 'sp_25', t: afl ? 'Door “slammed shut” for one attractive Carlos Sainz option' : 'Postecoglou backs his side after derby defeat', c: M.comp, art: 'ucl' })}<div style="height:24px"></div>${mcAd()}<div style="height:16px"></div>`;
+      <div style="height:16px"></div>${SPW(tl, st)}
+      <div class="mx-m">${SPW(h2x, st)}${lad}${binge}</div>
+      ${rail2}<div style="height:16px"></div>`;
   }
   const MCTABS = ['Summary', 'Team Stats', 'Player Stats', 'Timeline', 'Lineups', 'Live updates'];
   SC.mc = p => { const m = p.m || 'gee', st = p.st || 'live'; const M = MATCH[m];
@@ -444,7 +461,7 @@ const MOB = (function () {
     'Australian Rules': [['Brisbane Lions', 'ml_bri'], ['Collingwood', 'ml_col'], ['Geelong Cats', 'ml_gee'], ['Gold Coast Suns', 'ml_gcs'], ['GWS Giants', 'ml_gws'], ['Port Adelaide', 'ml_port'], ['Sydney Swans', 'mb_swans']],
     'Rugby League': [['Brisbane Broncos', 'tm_bri'], ['Canterbury Bulldogs', 'tm_can'], ['Melbourne Storm', 'tm_mel'], ['North Queensland Cowboys', 'ml_cow'], ['Parramatta Eels', 'tm_par'], ['Penrith Panthers', 'tm_pen'], ['Sydney Roosters', 'ml_roo'], ['Warriors', 'tm_war']] };
   TEAMS.NBA = TEAMS.Basketball;
-  const SER_DEF = { Basketball: 'NBA', NBA: 'NBA', Football: 'Premier League', 'Australian Rules': 'AFL', 'Rugby League': 'NRL' };
+  const SER_DEF = { Cricket: 'Test Cricket', Basketball: 'NBA', NBA: 'NBA', Football: 'Premier League', 'Australian Rules': 'AFL', 'Rugby League': 'NRL' };
   // Hero + story per team (images from the KAYO News Figma files)
   const TEAMINFO = {
     'Geelong Cats': ['mi_st2', 'Cats eye top spot after statement win', 'Jeremy Cameron kicked five as Geelong ran away from the Swans in the final quarter.', 'gee'],
@@ -484,10 +501,13 @@ const MOB = (function () {
   // ---------- engine ----------
   let root, views, nav, sheet, stack = [], curTab = 'home';
   const TABS = [['home', 'Home'], ['fixtures', 'Fixtures'], ['moments', 'Moments'], ['news', 'News']];
+  // Navbar A/B test: A = 4 items (search in the top bar), B = 5 items with Search as the 5th tab (no search in the top bar)
+  const SEARCH_IC = (typeof ICON !== 'undefined' && ICON.search ? ICON.search : I.search).replace(/#F9FAFA/gi, 'currentColor');
+  const navHTML = () => (PREF.nav === 'b' ? [...TABS, ['search', 'Search']] : TABS).map(([k, t]) => `<button class="tap" data-a="tab" data-s="${k}">${k === 'search' ? SEARCH_IC : I[k]}${t}</button>`).join('');
   function mount() {
     if (root) return;
     root = document.getElementById('mapp');
-    root.innerHTML = `<div class="mstat">${STAT}</div><div class="mviews"></div><nav class="mnav">${TABS.map(([k, t]) => `<button class="tap" data-a="tab" data-s="${k}">${I[k]}${t}</button>`).join('')}</nav><div class="msheet"><div class="bk" data-a="x"></div><div class="spn"></div></div><div class="mstories" aria-hidden="true"></div><div class="mtoast"></div><div class="mhome"></div>`;
+    root.innerHTML = `<div class="mstat">${STAT}</div><div class="mviews"></div><nav class="mnav" data-v="${PREF.nav}">${navHTML()}</nav><div class="msheet"><div class="bk" data-a="x"></div><div class="spn"></div></div><div class="mstories" aria-hidden="true"></div><div class="mtoast"></div><div class="mhome"></div>`;
     views = root.querySelector('.mviews'); nav = root.querySelector('.mnav'); sheet = root.querySelector('.msheet'); sheetDrag();
     root.addEventListener('click', onClick);
     root.addEventListener('scroll', onScroll, true);
@@ -502,7 +522,10 @@ const MOB = (function () {
   }
   function chrome(v) { if (v.classList && v.classList.contains('v-mc')) requestAnimationFrame(() => mcFit(v)); const dl0 = v.querySelector && v.querySelector('.mdates .dl'); if (dl0) requestAnimationFrame(() => { centerDay(dl0, false); placeSel(dl0, false); });
     const r = v._r; nav.classList.toggle('gone', !!r.notab);
-    nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === (r.tab || curTab)));
+    if (nav.dataset.v !== PREF.nav) { nav.dataset.v = PREF.nav; nav.innerHTML = navHTML(); }
+    const act = PREF.nav === 'b' && v._e && v._e.s === 'browse' ? 'search' : (r.tab || curTab);
+    nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === act));
+    v.querySelectorAll('.mpills .mcat.on').forEach(b => { const pr = b.parentElement; if (b.offsetLeft + b.offsetWidth > pr.clientWidth) pr.scrollLeft = b.offsetLeft - 16; });
     root.querySelector('.mstat').style.opacity = r.notab ? '1' : '1';
     v.querySelectorAll('[data-tabs]').forEach(inkTo);
     root.classList.toggle('lt', v.classList.contains('lt')); root.classList.toggle('nospoil', !PREF.spoil);
@@ -518,7 +541,7 @@ const MOB = (function () {
   function rerenderAll() {
     [...views.children].forEach((old, i) => { const e = stack[i]; if (!e) return; const v = build(e); v.className = old.className.replace(/\b(push-in|push-under|push-up|push-stay|fade-in|filt)\b/g, '').replace(/\blt\b/g, '') + (v._r.cls ? ' ' + v._r.cls : ''); const sc = old.querySelector('.msc'), y = sc ? sc.scrollTop : 0; old.replaceWith(v); const ns = v.querySelector('.msc'); if (ns) ns.scrollTop = y; if (i === stack.length - 1) chrome(v); });
   }
-  function setPref(k, v) { PREF[k] = v; LSW('kn_' + k, typeof v === 'boolean' ? (v ? '1' : '0') : v); rerenderAll(); const s = document.getElementById('spoil'), d = document.getElementById('day'); if (s) s.setAttribute('aria-pressed', PREF.spoil); if (d) d.value = PREF.day; }
+  function setPref(k, v) { PREF[k] = v; LSW('kn_' + k, typeof v === 'boolean' ? (v ? '1' : '0') : v); rerenderAll(); const s = document.getElementById('spoil'), d = document.getElementById('day'), n = document.getElementById('mnavab'); if (s) s.setAttribute('aria-pressed', PREF.spoil); if (d) d.value = PREF.day; if (n) n.value = PREF.nav; }
   function pop() {
     if (stack.length < 2) return; const cur = views.lastElementChild, prev = cur.previousElementSibling;
     const down = stack[stack.length - 1] && stack[stack.length - 1].s === 'play'; stack.pop();
@@ -611,7 +634,7 @@ const MOB = (function () {
         if (s === 'news') { reset('news'); break; } push(s, q); break; }
       case 'go': { if (p.x) { delete p.x; closeSheet(); } const s = p.s; delete p.s; if (s === 'play' && !U.sub && p.m !== 'vod') return openSheet('paywall', { m: p.m }); push(s, p); break; }
       case 'back': pop(); break;
-      case 'tab': if (el.closest('.mnav')) { if (p.s === 'moments') return toastM('Moments isn’t part of this prototype'); reset(p.s); } else { const t = views.lastElementChild.querySelector(`[data-tabs] button[data-t="${p.s}"]`); if (t) t.click(); else reset(p.s); } break;
+      case 'tab': if (el.closest('.mnav')) { if (p.s === 'moments') return toastM('Moments isn’t part of this prototype'); if (p.s === 'search') { if (stack[stack.length - 1].s !== 'browse') push('browse'); return; } reset(p.s); } else { const t = views.lastElementChild.querySelector(`[data-tabs] button[data-t="${p.s}"]`); if (t) t.click(); else reset(p.s); } break;
       case 'soon': toastM('Not part of this prototype flow'); break;
       case 'x': closeSheet(); break;
       case 'sheet': openSheet(p.s, p); break;
@@ -626,6 +649,8 @@ const MOB = (function () {
         if (!p.se) filterTo('sport', { sp: p.sp }); else if (COMP[p.se]) filterTo('comp', { sp: p.sp, se: p.se }); else toastM('Not part of this prototype flow'); break;
       case 'pickte': closeSheet(); if (p.flow === 'x') { if (p.tm === 'Chicago Bulls') replaceTop('xteam', { tm: p.tm }); else toastM('Chicago Bulls is the explore example'); return; }
         filterTo('team', { sp: p.sp, se: p.se || SER_DEF[p.sp] || '', tm: p.tm, logo: p.logo }); break;
+      case 'pclear': if (p.up === 'team' && COMP[p.se]) filterTo('comp', { sp: p.sp, se: p.se }); else filterTo('sport', { sp: p.sp }); break;
+      case 'pf': if (p.v === 'Video') push('video'); else if (p.v === 'Scores') reset('fixtures'); else toastM(`${p.v} isn’t part of this prototype flow`); break;
       case 'clear': if (p.flow === 'x') { while (stack.length > 1 && stack[stack.length - 1].s.startsWith('x')) { stack.pop(); views.lastElementChild.remove(); } const prev = views.lastElementChild; prev.classList.remove('hide'); prev.classList.add('fade-in'); chrome(prev); syncHash(); } else if (stack.length === 1) filterTo('news', {}); else reset('news'); break;
       case 'mctab': { setTab(el); const v = views.lastElementChild, sc = v.querySelector('.msc'), body = v.querySelector('[data-mcb]'), stick = mcStick(v), y0 = sc.scrollTop;
         mcFit(v); swap(body, mcBody(p.m, p.st, p.t)); mcFit(v);
@@ -699,6 +724,9 @@ const MOB = (function () {
     const tabs = ['home', 'fixtures', 'news'];
     if (tabs.includes(s)) reset(s, p, 'fade-in'); else { reset(SC[s](p).tab || 'home', {}, null); push(s, p); }
   }
+  // Prototype options: Mobile navbar A/B select (index.html #mnavab)
+  document.addEventListener('change', e => { if (e.target && e.target.id === 'mnavab') { const v = e.target.value === 'b' ? 'b' : 'a'; if (root) setPref('nav', v); else { PREF.nav = v; LSW('kn_nav', v); } } });
+  { const n = document.getElementById('mnavab'); if (n) n.value = PREF.nav; }
   return {
     route, last: 'home',
     open(s) { location.hash = '#m/' + s; },
