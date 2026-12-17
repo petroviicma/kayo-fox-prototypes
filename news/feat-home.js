@@ -64,8 +64,8 @@
     const i = h.lastIndexOf('<section class="rail"', j); return i < 0 ? h : h.slice(0, i) + html + h.slice(i);
   }
   // ---------- Home news layout variants (Options > Home news layout). Desktop 1440 only. ----------
-  const NV = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
-  const nv = () => { try { const v = localStorage.getItem('kn_hnews'); return NV.includes(v) ? v : 'v1'; } catch (e) { return 'v1'; } };
+  const NV = ['v7', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
+  const nv = () => { try { const v = localStorage.getItem('kn_hnews'); return NV.includes(v) ? v : 'v7'; } catch (e) { return 'v7'; } };
   const ago = x => x.live ? '<span class="livetag"><i></i><span class="trim">Live blog</span></span>' : `<span class="hnv-t">${x.ago}</span>`;
   const st = (x, cls, inner) => `<article class="${cls}" data-go="article"${artAttr(x.art)}>${inner}</article>`;
   const L = TOP.lg, M = TOP.m;
@@ -111,7 +111,11 @@
   // v6 Headline strip: a light, text-only band that never competes with the rails
   const v6 = () => `<section class="fh hnv hnv6" aria-label="Latest news"><div class="b6"><div class="b6h"><span class="dotlive"></span><b>Latest news</b><button class="more" data-go="news">All news${ICON.rightSmall}</button></div>
     <div class="b6l">${[TXT[0], M[2], M[3], TXT[2]].map(x => st(x, 'b6s', `<span class="cat">${x.cat}${x.ago ? ` · <span class="hnv-t">${x.ago}</span>` : ''}</span><span class="ttl clamp2">${x.t}</span>${x.live ? ago(x) : ''}`)).join('')}</div></div></section>`;
-  const VARIANT = { v1: topStories, v2, v3, v4, v5, v6 };
+  // Picked (Figma 23747:278579): lead image 860x456 with text on a bottom gradient, three medium cards at 420
+  const v7 = () => `<section class="fh hnv hnv7" aria-label="Top Stories"><div class="fhh"><h2>Top Stories News</h2><button class="more" data-go="news">More news${ICON.rightSmall}</button></div>
+    <div class="b7">${st(L, 'b7l', `<div class="im" style="background-image:url('img/${L.img}.jpg')"></div><div class="b7tx"><div class="b7top"><span class="cat">${L.cat}</span><h3>${L.t}</h3><p>${L.d}</p></div><div class="b7mt"><span>1h ago</span><span>5m read</span></div></div>`)}
+      <div class="mcards">${M.slice(0, 3).map(x => withArt(mCard({ img: x.img, cat: x.cat, t: x.t, meta: ago(x) }), x.art)).join('')}</div></div></section>`;
+  const VARIANT = { v7, v1: topStories, v2, v3, v4, v5, v6 };
   W.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('#stage [data-hnt]'); if (!b) return;
     e.stopPropagation(); tab = b.dataset.hnt; const s = b.closest('.hnv5');
