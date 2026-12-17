@@ -63,10 +63,74 @@
     const j = h.indexOf(`<h2>${title}</h2>`); if (j < 0) return h;
     const i = h.lastIndexOf('<section class="rail"', j); return i < 0 ? h : h.slice(0, i) + html + h.slice(i);
   }
+  // ---------- Home news layout variants (Options > Home news layout). Desktop 1440 only. ----------
+  const NV = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
+  const nv = () => { try { const v = localStorage.getItem('kn_hnews'); return NV.includes(v) ? v : 'v1'; } catch (e) { return 'v1'; } };
+  const ago = x => x.live ? '<span class="livetag"><i></i><span class="trim">Live blog</span></span>' : `<span class="hnv-t">${x.ago}</span>`;
+  const st = (x, cls, inner) => `<article class="${cls}" data-go="article"${artAttr(x.art)}>${inner}</article>`;
+  const L = TOP.lg, M = TOP.m;
+  const hdr = (t, extra) => `<div class="fhh"><h2>${t}</h2>${extra || ''}<button class="more" data-go="news">All news${ICON.rightSmall}</button></div>`;
+  // Text-only stories (no image), used by the list-led layouts
+  const TXT = [
+    { cat: 'NRL', t: 'Panthers name unchanged 17 for Friday night decider', ago: '35m ago' },
+    { cat: 'AFL', t: 'Finals push: Dockers edge Saints to break into top eight', ago: '2h ago' },
+    { cat: 'Champions League', t: 'Real Madrid beat Roma 4-3 in a seven-goal encounter', ago: '1h ago' },
+    { cat: 'NRL', t: 'Bunker under fire after late try call in Broncos win', ago: '3h ago' },
+    { cat: 'AFL', t: 'Giants lock in Toby Greene with two-year contract extension', ago: '5h ago' },
+    { cat: 'Premier League', t: 'Isak seals Liverpool fightback as Reds turn the match around', ago: '2h ago' }
+  ];
+  // v2 Hero band: one story owns a full-width image band, three headlines sit on its edge
+  const v2 = () => `<section class="fh hnv hnv2" aria-label="Top Stories">${hdr('Top Stories')}
+    <div class="b2" style="background-image:url('img/${L.img}.jpg')">
+      ${st(L, 'b2l', `<span class="catd">${L.cat}</span><h3>${L.t}</h3><p>${L.d}</p><span class="hnv-t">1h ago · 3m read</span>`)}
+      <div class="b2r">${M.slice(0, 3).map(x => st(x, 'b2s', `<span class="cat">${x.cat}</span><span class="ttl clamp2">${x.t}</span>${ago(x)}`)).join('')}</div>
+    </div></section>`;
+  // v3 Bento: asymmetric mosaic, text on image, one lead
+  const tileO = (x, cls) => st(x, 'b3t ' + cls, `<div class="im" style="background-image:url('img/${x.img}.jpg')"></div><div class="ov"><span class="cat">${x.cat}</span><span class="ttl clamp3">${x.t}</span>${ago(x)}</div>`);
+  const v3 = () => `<section class="fh hnv hnv3" aria-label="Top Stories">${hdr('Top Stories')}
+    <div class="b3">${tileO({ ...L, ago: '1h ago' }, 'lead')}${tileO(M[3], 'wide')}${tileO(M[0], '')}${tileO(M[4], '')}</div></section>`;
+  // v4 Briefing: lead + Latest timeline + Most read, text-first to break the image rhythm
+  const v4 = () => `<section class="fh hnv hnv4" aria-label="Top Stories">${hdr('Top Stories')}
+    <div class="b4">${withArt(lgCard(L), L.art)}
+      <div class="b4c"><h4><i class="dotlive"></i>Latest</h4><ol class="tl">${TXT.slice(0, 5).map(x => st(x, 'tli', `<span class="hnv-t">${x.ago}</span><span class="cat">${x.cat}</span><span class="ttl clamp2">${x.t}</span>`)).join('')}</ol></div>
+      <div class="b4c"><h4>Most read</h4><ol class="mr">${M.slice(0, 5).map((x, i) => st(x, 'mri', `<b class="n">${i + 1}</b><span><span class="cat">${x.cat}</span><span class="ttl clamp2">${x.t}</span></span>`)).join('')}</ol></div>
+    </div></section>`;
+  // v5 Sport tabs: one cluster, filtered by sport; lead split + headline list
+  const TABS = {
+    All: { lead: L, list: [M[0], M[3], TXT[0]] },
+    NRL: { lead: L, list: [TXT[0], TXT[3], { cat: 'NRL', t: 'Origin bolter: the uncapped forward pushing for a Blues jersey', ago: '6h ago' }] },
+    AFL: { lead: { img: 'nm_c1_lg', cat: 'AFL', t: 'Viney opens up on Demons exit after Eagles switch', d: 'The midfielder explains why he chose a fresh start in the west after nine seasons at Melbourne.', meta: k('4h ago', '3m read', 'AFL') }, list: [TXT[1], TXT[4], { cat: 'AFLW', t: 'Roos roar clear: Garner stars in 52-point win over Bombers', ago: '3h ago' }] },
+    Football: { lead: { img: 'nm_s5', cat: 'Premier League', t: 'Derby demolition: Brighton smash Palace 5-0 as Gómez scores stunner', d: 'A first-half hat-trick of assists set up Brighton’s biggest derby win in a decade.', meta: k('3h ago', '4m read', 'Premier League'), art: 'derby' }, list: [M[2], TXT[2], TXT[5]] },
+    NBA: { lead: { img: 'nm_s1', cat: 'NBA', t: 'Nuggets injury blow: Jokic faces six-week wait after knee sprain', d: 'Denver will be without their three-time MVP through the toughest stretch of the schedule.', meta: k('5h ago', '2m read', 'NBA') }, list: [M[0], { cat: 'NBA', t: 'Bronny James’ breakout night in Los Angeles', ago: '7h ago' }] }
+  };
+  let tab = 'All';
+  const v5body = () => { const T = TABS[tab]; return `<div class="b5">${withArt(`<article class="b5l" data-go="article"><div class="im" style="background-image:url('img/${T.lead.img}.jpg')"></div><div class="tx"><span class="catd">${T.lead.cat}</span><h3 class="hl">${T.lead.t}</h3><p class="dsc">${T.lead.d}</p>${T.lead.meta}</div></article>`, T.lead.art)}
+      <div class="b5r">${T.list.map(x => st(x, 'b5s', `<span class="cat">${x.cat}</span><span class="ttl clamp2">${x.t}</span>${ago(x)}`)).join('')}</div></div>`; };
+  const v5 = () => `<section class="fh hnv hnv5" aria-label="Top Stories">${hdr('Top Stories', `<div class="b5tabs" role="tablist">${Object.keys(TABS).map(t => `<button role="tab" data-hnt="${t}" aria-selected="${t === tab}">${t}</button>`).join('')}</div>`)}
+    <div data-hnb>${v5body()}</div></section>`;
+  // v6 Headline strip: a light, text-only band that never competes with the rails
+  const v6 = () => `<section class="fh hnv hnv6" aria-label="Latest news"><div class="b6"><div class="b6h"><span class="dotlive"></span><b>Latest news</b><button class="more" data-go="news">All news${ICON.rightSmall}</button></div>
+    <div class="b6l">${[TXT[0], M[2], M[3], TXT[2]].map(x => st(x, 'b6s', `<span class="cat">${x.cat}${x.ago ? ` · <span class="hnv-t">${x.ago}</span>` : ''}</span><span class="ttl clamp2">${x.t}</span>${x.live ? ago(x) : ''}`)).join('')}</div></div></section>`;
+  const VARIANT = { v1: topStories, v2, v3, v4, v5, v6 };
+  W.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#stage [data-hnt]'); if (!b) return;
+    e.stopPropagation(); tab = b.dataset.hnt; const s = b.closest('.hnv5');
+    s.querySelectorAll('[data-hnt]').forEach(x => x.setAttribute('aria-selected', x === b)); s.querySelector('[data-hnb]').innerHTML = v5body();
+  }, true);
+  // Options select (index.html #hnews)
+  document.addEventListener('change', e => {
+    if (!e.target || e.target.id !== 'hnews') return;
+    try { localStorage.setItem('kn_hnews', e.target.value); } catch (x) {}
+    tab = 'All';
+    if (day() !== 'game' && typeof MOB !== 'undefined') MOB.setPref('day', 'game');
+    if (typeof MODE !== 'undefined' && MODE === 'd' && (location.hash || '#home') === '#home' && typeof route === 'function') route();
+  });
+  const sel = document.getElementById('hnews'); if (sel) sel.value = nv();
+
   const _home = SCREENS.home;
   SCREENS.home = () => {
     let h = _home(); const m = day();
-    if (m === 'game') h = before(h, 'Shows', topStories());
+    if (m === 'game') h = before(h, 'Shows', VARIANT[nv()]());
     h = before(h, 'Minis', sportCluster('afl', m));
     h = before(h, 'Kayo Pay-Per-View', sportCluster('fb', m));
     return h;
