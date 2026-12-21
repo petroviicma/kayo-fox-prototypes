@@ -257,7 +257,7 @@ img { display: block; max-width: 100%; }
 .latest ul { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 .latest li { display: flex; align-items: center; gap: 4px; font-size: 14px; }
 .latest li::before { content: ""; flex: none; width: 4px; height: 4px; margin: 8px; background: var(--text-tertiary); }
-.latest li:hover { text-decoration: underline; text-underline-offset: 3px; }
+.latest li:hover { text-decoration: none; }
 .rule { height: 1px; background: var(--border-soft); }
 .rule.t { background: var(--border-transparent); }
 .sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 16px; }

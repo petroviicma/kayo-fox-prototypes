@@ -836,3 +836,7 @@
 .mpill.mcat.on, .mpills.pnav .mpill.mpx { background: #40f87f; color: #080e12; }
 .mpills.pnav .mpsq { flex: none; width: 36px; height: 36px; border-radius: 6px; background: #4d5457; display: grid; place-items: center; margin-right: 6px; }
 .mpills.pnav .mpsq i.si { width: 20px; height: 20px; flex: none; background: #f9fafa; -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
+/* 21 Dec: same image hover as desktop (zoom 1.05), for mouse users viewing the mobile prototype */
+.mimg { isolation: isolate; }
+.mimg::before { content: ""; position: absolute; inset: 0; z-index: -1; background: inherit; background-size: cover; background-position: center; border-radius: inherit; transition: transform .4s cubic-bezier(.25,.1,.25,1); }
+@media (hover: hover) { .tap:hover .mimg::before, [data-a]:hover .mimg::before, .mli:hover .mimg::before, .mtile:hover .mimg::before, .mlg:hover .mimg::before { transform: scale(1.05); } }
