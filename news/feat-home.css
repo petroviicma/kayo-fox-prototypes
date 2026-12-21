@@ -30,7 +30,7 @@
 .hnv .hnv-t { font-size: 12px; line-height: 16px; color: var(--text-tertiary); }
 .hnv .cat { color: var(--text-secondary); }
 .hnv .ttl { font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--text); }
-.hnv [data-go]:hover .ttl, .hnv [data-go]:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.hnv [data-go]:hover .ttl, .hnv [data-go]:hover h3 { text-decoration: none; }
 .dotlive { width: 8px; height: 8px; border-radius: 50%; background: var(--live); display: inline-block; flex: none; box-shadow: 0 0 0 4px rgba(209,36,36,.24); }
 /* v2 layout (Figma 23747:278609) */
 /* 3 x auto grid: lead spans 2 columns, 3 articles stack in the 3rd; columns are fractions so it scales past 1440 */
@@ -45,3 +45,6 @@
 .b7l p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-subtle); }
 .b7l .b7mt { display: flex; gap: 12px; font-size: 12px; letter-spacing: .12px; color: var(--text-subtle); }
 .b7 .mcards { min-width: 0; justify-content: space-between; }
+/* 21 Dec: lead image zooms on hover like every other card (1.05, .4s) */
+.b7l .im { transition: transform .4s cubic-bezier(.25,.1,.25,1); }
+.b7l:hover .im { transform: scale(1.05); }
